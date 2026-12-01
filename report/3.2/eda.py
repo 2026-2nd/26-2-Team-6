@@ -1,15 +1,14 @@
 """3.2 EDA 결과 — 보고서 3.2.1 ~ 3.2.6 의 그림과 표를 한 번에 만든다.
 
 실행   python report/3.2/eda.py          (저장소 어디서 실행해도 된다)
-읽기   final/data/scen/{2022,2023,2024}.parquet   학습 구간
-       final/results/step01_class_distribution.csv
+읽기   final/data/scen/{2022~2026}.parquet   유형 라벨 후 분석 대상 (2022~2024 = 학습 구간)
        final/results/step04_cause_share.csv
        final/results/step04_airport_coverage.csv, step04_airport_list.json
 쓰기   report/3.2/fig3_2_*.png, table3_2_*.csv
 
 소절별 계산 범위
-  3.2.1 도착 지연 분포          정제 후 전체 9,102,249편 (step01 결과를 그대로 그림)
-  3.2.2 원인별 누적 지연 시간   2022~2026 전체 (step04 결과를 그대로 그림)
+  3.2.1 도착 지연 분포          분석 대상 전체 7,990,969편 (2022~2026, 유형 라벨 후)
+  3.2.2 원인별 누적 지연 시간   분석 대상 전체 7,990,969편 (step04 결과를 그대로 그림)
   3.2.3 예정 시각의 입력 방식   학습 구간만
   3.2.4 유형 조합별 데이터 양   학습 구간만
   3.2.5 공항별 운항 기록        학습 구간만 (step04 가 정한 공항 목록)
@@ -17,7 +16,7 @@
 
 3.2.3~3.2.6 은 전처리와 모델 설계를 정하는 근거라서 평가 구간을 보지 않도록
 학습 구간(2022~2024)만으로 계산한다. 3.2.1 과 3.2.2 는 데이터를 묘사하는 표로,
-보고서 본문 수치와 맞추기 위해 파이프라인 결과를 그대로 쓴다.
+모델에 들어간 분석 대상 전체(7,990,969편)를 기준으로 한다.
 
 그림에는 제목과 설명 글을 넣지 않는다. 설명은 보고서 본문에 쓴다.
 """
@@ -36,6 +35,7 @@ FINAL = OUT.parents[1] / "final"
 RES = FINAL / "results"
 SCEN = FINAL / "data" / "scen"
 TRAIN_YEARS = (2022, 2023, 2024)
+ALL_YEARS = (2022, 2023, 2024, 2025, 2026)
 
 BLUE, GREY = "#2a6fdb", "#9aa3ae"
 TYPES = ["정상일", "항공사귀책일", "연결편붕괴일", "공역혼잡일", "날씨일"]
@@ -124,11 +124,14 @@ def load_train() -> pd.DataFrame:
 # 3.2.1 도착 지연 분포 — 평균 하나가 아니라 10구간 분포를 예측하는 근거
 # --------------------------------------------------------------------------- #
 def s321_delay_distribution() -> None:
-    d = pd.read_csv(RES / "step01_class_distribution.csv", encoding="utf-8-sig")
-    t = pd.DataFrame({"구간": CLASS_LABELS, "편수": d["편수"],
-                      "비율(%)": (d["비율"] * 100).round(2)})
+    # 분석 대상 전체 = 유형 라벨 후 2022~2026 의 7,990,969편 (모델에 들어간 편)
+    y = pd.concat([pd.read_parquet(SCEN / f"{yr}.parquet", columns=["y_class"])
+                   for yr in ALL_YEARS], ignore_index=True)["y_class"]
+    n = y.value_counts().reindex(range(len(CLASS_LABELS)), fill_value=0)
+    t = pd.DataFrame({"구간": CLASS_LABELS, "편수": n.to_numpy(),
+                      "비율(%)": (n / len(y) * 100).round(2).to_numpy()})
     save_csv(t, "table3_2_1_delay_distribution.csv")
-    print("\n[3.2.1] 도착 지연 분포 (정제 후 전체)\n" + t.to_string(index=False))
+    print(f"\n[3.2.1] 도착 지연 분포 (분석 대상 전체 {len(y):,}편)\n" + t.to_string(index=False))
 
     fig, ax = plt.subplots(figsize=(8, 4.4), dpi=200)
     bars = ax.bar(t["구간"], t["비율(%)"], color=[BLUE] * 9 + [GREY], width=0.65, zorder=3)

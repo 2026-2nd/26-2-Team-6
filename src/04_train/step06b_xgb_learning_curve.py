@@ -1,8 +1,8 @@
 """step06b — XGBoost 를 조기 종료가 실제로 걸릴 때까지 돌린다.
 
 읽기  data/prep/{train,val}_tree.parquet
-쓰기  results/step06b_xgb_long.csv        라운드 상한을 올린 결과
-      results/step06b_xgb_curve.csv       라운드별 train/val log loss (보고서 6.1 XGBoost 학습곡선 입력)
+쓰기  outputs/results/step06b_xgb_long.csv        라운드 상한을 올린 결과
+      outputs/results/step06b_xgb_curve.csv       라운드별 train/val log loss (보고서 6.1 XGBoost 학습곡선 입력)
       data/model/xgboost_long.json        모델
       data/model/val_probs_xgboost_long.npy
 

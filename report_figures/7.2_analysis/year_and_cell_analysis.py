@@ -1,3 +1,11 @@
+"""7.2 해당 성능이 나온 이유 — 보고서 7.2.2·7.2.3 의 수치를 만든다.
+
+읽기  data/prep/, data/model/ (MLP·보정기)
+쓰기  year_summary.csv            7.2.2 연도별 정답 분포와 예측-실제 차이
+      test_cell_calibration.csv   평가 2026 칸별 보정 후 오차
+      test_reached_prob.csv       7.2.3 보장 경계에서의 누적확률 평균 (0.8505)
+      test_cell_promise_gap.csv   7.2.3 칸별 올려 잡기 초과분과 확률-이행률 차이
+"""
 import sys
 from pathlib import Path
 

@@ -1,12 +1,12 @@
 """step04 — EDA. 그리고 설정값 하나를 여기서 정한다(공항을 몇 개로 끊을지).
 
 읽기  data/scen/{year}.parquet
-쓰기  results/step04_class_distribution.csv   10구간 분포 (분할별)
-      results/step04_cause_share.csv          원인별 지연 분 비중
-      results/step04_hour_ontime.csv          시각별 정시 도착률
-      results/step04_cell_counts.csv          25칸 편수 (분할별)
-      results/step04_airport_coverage.csv     공항 누적 운항 비율
-      results/step04_airport_list.json        ★ 원-핫할 공항 목록 (step05 가 읽는다)
+쓰기  outputs/results/step04_class_distribution.csv   10구간 분포 (분할별)
+      outputs/results/step04_cause_share.csv          원인별 지연 분 비중
+      outputs/results/step04_hour_ontime.csv          시각별 정시 도착률
+      outputs/results/step04_cell_counts.csv          25칸 편수 (분할별)
+      outputs/results/step04_airport_coverage.csv     공항 누적 운항 비율
+      outputs/results/step04_airport_list.json        ★ 원-핫할 공항 목록 (step05 가 읽는다)
       report_figures/3.2_eda/fig3_2_2_cause_share.png   원인별 지연 비중 (보고서 그림 2)
 
 설정값은 학습 연도만 보고 정한다

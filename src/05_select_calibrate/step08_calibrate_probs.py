@@ -1,8 +1,8 @@
 """step08 — 선정된 모델의 확률을 보정한다.
 
-읽기  results/step07_decision.json, data/model/val_probs_{family}.npy
+읽기  outputs/results/step07_decision.json, data/model/val_probs_{family}.npy
 쓰기  data/model/calibrator.joblib        ★ step09 가 테스트에 적용한다
-      results/step08_reliability.csv      경계별 '말한 확률 vs 실제 비율'
+      outputs/results/step08_reliability.csv      경계별 '말한 확률 vs 실제 비율'
 
 무엇을 고치는가
 ---------------

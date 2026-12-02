@@ -1,6 +1,6 @@
 """6.2 검증 2025 보정 전후 표 (val_calibration.csv).
 
-step09_service.py 와 같은 함수(common.log_loss, cdf_calibration_error, promise_table)를
+step09_evaluate_service.py 와 같은 함수(common.log_loss, cdf_calibration_error, promise_table)를
 같은 보정기(calibrator.joblib)로 2025 에 적용한다.
 """
 import sys

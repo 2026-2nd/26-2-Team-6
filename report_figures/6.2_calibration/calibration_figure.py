@@ -1,3 +1,8 @@
+"""6.2 검증 구간(2025) 경계별 '평균 예측확률 - 실제 비율'의 보정 전후 비교 (보고서 그림 11).
+
+읽기  outputs/results/step08_reliability.csv
+쓰기  report_figures/6.2_calibration/fig6_2_calibration_error_by_edge_before_after.png
+"""
 from pathlib import Path
 
 import matplotlib.pyplot as plt

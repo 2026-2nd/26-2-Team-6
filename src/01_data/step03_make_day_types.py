@@ -2,8 +2,8 @@
 
 읽기  data/feature/{year}_{mm}.parquet
 쓰기  data/scen/{year}.parquet              step02 의 열 + scen_origin, scen_dest
-      results/step03_scenario_summary.csv   연도별 유형 분포와 버린 행
-      results/step03_dropped.csv            왜 버렸는지
+      outputs/results/step03_scenario_summary.csv   연도별 유형 분포와 버린 행
+      outputs/results/step03_dropped.csv            왜 버렸는지
 
 이 2열은 예약 시점에 알 수 없는 값이다
 --------------------------------------

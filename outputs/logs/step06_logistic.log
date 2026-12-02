@@ -1,0 +1,23 @@
+[19:42:33] 학습 4,737,994 편 / 검증 1,628,703 편
+[19:42:34] 로지스틱 [C=0.1] 적합 ...
+C:\Users\user\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\sklearn\linear_model\_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+[19:46:09]   train 1.353972  val 1.373743  (145 iters, 수렴 True, 215.5s)
+[19:46:09] 로지스틱 [C=1.0] 적합 ...
+C:\Users\user\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\sklearn\linear_model\_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+[19:49:35]   train 1.353969  val 1.373779  (144 iters, 수렴 True, 205.5s)
+[19:49:35] 로지스틱 [C=10.0] 적합 ...
+C:\Users\user\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages\sklearn\linear_model\_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+[19:54:52]   train 1.353976  val 1.373755  (146 iters, 수렴 True, 317.2s)
+
+=== 탐색 기록 ===
+family     설정    C  train_log_loss  val_log_loss  iterations  converged  fit_seconds
+  로지스틱  C=0.1  0.1        1.353972      1.373743         145       True        215.5
+  로지스틱  C=1.0  1.0        1.353969      1.373779         144       True        205.5
+  로지스틱 C=10.0 10.0        1.353976      1.373755         146       True        317.2
+
+=== 계열별 채택 ===
+family    설정   C  train_log_loss  val_log_loss  iterations  converged  fit_seconds
+  로지스틱 C=0.1 0.1        1.353972      1.373743         145       True        215.5

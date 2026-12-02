@@ -1,0 +1,52 @@
+[01:11:13] 학습 4,737,994 편 / 검증 1,628,703 편
+[01:11:14] XGBoost [기준 depth6 eta0.05] — 최대 3000 라운드, 인내 40 ...
+[0]	train-mlogloss:1.45526	val-mlogloss:1.47634
+[100]	train-mlogloss:1.32819	val-mlogloss:1.35901
+[200]	train-mlogloss:1.31396	val-mlogloss:1.35391
+[300]	train-mlogloss:1.30619	val-mlogloss:1.35239
+[400]	train-mlogloss:1.30027	val-mlogloss:1.35180
+[500]	train-mlogloss:1.29544	val-mlogloss:1.35154
+[600]	train-mlogloss:1.29127	val-mlogloss:1.35154
+[619]	train-mlogloss:1.29055	val-mlogloss:1.35154
+[01:37:40]   최적 580 라운드 / 돌린 620 라운드 (스스로 멈춤)
+[01:37:40]   train 1.292089  val 1.351507  — 400라운드 때 1.351794 / MLP 대비 +0.000416
+[01:37:40] XGBoost [depth 3] — 최대 3000 라운드, 인내 40 ...
+[0]	train-mlogloss:1.45706	val-mlogloss:1.47783
+[100]	train-mlogloss:1.35306	val-mlogloss:1.37197
+[200]	train-mlogloss:1.34284	val-mlogloss:1.36449
+[300]	train-mlogloss:1.33795	val-mlogloss:1.36198
+[400]	train-mlogloss:1.33439	val-mlogloss:1.36050
+[500]	train-mlogloss:1.33191	val-mlogloss:1.35952
+[600]	train-mlogloss:1.32991	val-mlogloss:1.35880
+[700]	train-mlogloss:1.32820	val-mlogloss:1.35820
+[800]	train-mlogloss:1.32675	val-mlogloss:1.35768
+[900]	train-mlogloss:1.32547	val-mlogloss:1.35726
+[1000]	train-mlogloss:1.32432	val-mlogloss:1.35694
+[1100]	train-mlogloss:1.32329	val-mlogloss:1.35664
+[1200]	train-mlogloss:1.32232	val-mlogloss:1.35634
+[1300]	train-mlogloss:1.32137	val-mlogloss:1.35610
+[1400]	train-mlogloss:1.32050	val-mlogloss:1.35588
+[1500]	train-mlogloss:1.31973	val-mlogloss:1.35569
+[1600]	train-mlogloss:1.31898	val-mlogloss:1.35549
+[1700]	train-mlogloss:1.31827	val-mlogloss:1.35536
+[1800]	train-mlogloss:1.31760	val-mlogloss:1.35523
+[1900]	train-mlogloss:1.31695	val-mlogloss:1.35511
+[2000]	train-mlogloss:1.31634	val-mlogloss:1.35502
+[2100]	train-mlogloss:1.31576	val-mlogloss:1.35494
+[2200]	train-mlogloss:1.31522	val-mlogloss:1.35485
+[2300]	train-mlogloss:1.31467	val-mlogloss:1.35478
+[2400]	train-mlogloss:1.31417	val-mlogloss:1.35472
+[2452]	train-mlogloss:1.31393	val-mlogloss:1.35471
+[02:50:37]   최적 2413 라운드 / 돌린 2453 라운드 (스스로 멈춤)
+[02:50:37]   train 1.31411  val 1.354709  — 400라운드 때 1.360516 / MLP 대비 +0.003618
+
+=== 라운드 상한을 올린 결과 (검증 2025) ===
+               설정  라운드 상한  실제 돌린 라운드  최적 라운드  스스로 멈췄는가  train_log_loss  val_log_loss  step06_val_log_loss(400라운드)   MLP 대비  fit_seconds
+기준 depth6 eta0.05    3000        620     580      True        1.292089      1.351507                     1.351794 0.000416       1586.2
+          depth 3    3000       2453    2413      True        1.314110      1.354709                     1.360516 0.003618       4376.8
+
+MLP 검증 log loss      1.351091
+XGBoost(400라운드)     1.351794
+XGBoost(길게)          1.351507
+
+→ 순위는 그대로다. MLP 가 여전히 0.000416 낮다.

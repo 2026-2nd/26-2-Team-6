@@ -1,0 +1,24 @@
+[19:54:58] 학습 4,737,994 편 / 검증 1,628,703 편
+[19:54:59] XGBoost [기준 depth6 eta0.05] 적합 ...
+[20:17:09]   train 1.300321  val 1.351794  (400 rounds, 1329.4s)
+[20:17:09] XGBoost [depth 3] 적합 ...
+[20:30:04]   train 1.334428  val 1.360516  (400 rounds, 776.0s)
+[20:30:04] XGBoost [depth 10] 적합 ...
+[20:51:08]   train 1.251498  val 1.352833  (204 rounds, 1263.4s)
+[20:51:08] XGBoost [eta 0.10] 적합 ...
+[21:07:03]   train 1.293036  val 1.352147  (283 rounds, 955.4s)
+
+=== 탐색 기록 ===
+ family                설정    C  train_log_loss  val_log_loss  iterations converged  fit_seconds  max_depth  eta  best_iteration
+   로지스틱             C=0.1  0.1        1.353972      1.373743       145.0      True        215.5        NaN  NaN             NaN
+   로지스틱             C=1.0  1.0        1.353969      1.373779       144.0      True        205.5        NaN  NaN             NaN
+   로지스틱            C=10.0 10.0        1.353976      1.373755       146.0      True        317.2        NaN  NaN             NaN
+xgboost 기준 depth6 eta0.05  NaN        1.300321      1.351794         NaN       NaN       1329.4        6.0 0.05           400.0
+xgboost           depth 3  NaN        1.334428      1.360516         NaN       NaN        776.0        3.0 0.05           400.0
+xgboost          depth 10  NaN        1.251498      1.352833         NaN       NaN       1263.4       10.0 0.05           204.0
+xgboost          eta 0.10  NaN        1.293036      1.352147         NaN       NaN        955.4        6.0 0.10           283.0
+
+=== 계열별 채택 ===
+ family                설정   C  train_log_loss  val_log_loss  iterations converged  fit_seconds  max_depth  eta  best_iteration
+   로지스틱             C=0.1 0.1        1.353972      1.373743       145.0      True        215.5        NaN  NaN             NaN
+xgboost 기준 depth6 eta0.05 NaN        1.300321      1.351794         NaN       NaN       1329.4        6.0 0.05           400.0

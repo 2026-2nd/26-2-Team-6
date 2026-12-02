@@ -8,7 +8,7 @@ plt.rcParams["font.family"] = "Malgun Gothic"
 plt.rcParams["axes.unicode_minus"] = False
 
 OUT = Path(__file__).parent
-RES = OUT.parents[1] / "final" / "results"
+RES = OUT.parents[1] / "outputs" / "results"
 
 # 검증 2025, 보정 전후 경계별 오차를 한 그림에
 r = pd.read_csv(RES / "step08_reliability.csv", encoding="utf-8-sig")

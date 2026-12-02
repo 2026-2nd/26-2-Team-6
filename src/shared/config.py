@@ -17,10 +17,11 @@ from pathlib import Path
 # --------------------------------------------------------------------------- #
 # 경로
 # --------------------------------------------------------------------------- #
-ROOT = Path(__file__).resolve().parent.parent          # final/
-DATA_DIR = ROOT / "data"                               # 중간 산출물
-RESULTS_DIR = ROOT / "results"                         # 보고서에 쓰는 수치 (csv)
-FIGURE_DIR = ROOT / "figures"                          # 그림
+ROOT = Path(__file__).resolve().parents[2]             # 저장소 루트
+DATA_DIR = ROOT / "data"                               # 원자료·중간 산출물 (git 제외)
+RESULTS_DIR = ROOT / "outputs" / "results"             # 단계별 수치 (csv/json)
+LOG_DIR = ROOT / "outputs" / "logs"                    # 실행 로그
+REPORT_FIG_DIR = ROOT / "report_figures"               # 보고서 그림
 
 LABEL_DIR = DATA_DIR / "label"                         # step01: 정제 + 10구간 라벨
 FEATURE_DIR = DATA_DIR / "feature"                     # step02: 파생 변수 2개
@@ -28,11 +29,10 @@ SCEN_DIR = DATA_DIR / "scen"                           # step03: 유형 변수 2
 PREP_DIR = DATA_DIR / "prep"                           # step05: 설계행렬
 MODEL_DIR = DATA_DIR / "model"                         # step06~08: 모델·보정기
 
-# BTS 원자료. 이미 내려받아 둔 것을 쓴다(이 프로젝트에서 다시 받지 않는다).
-# 다른 곳에 있으면 환경변수 FINAL_RAW_DIR 로 덮어쓸 수 있다.
-RAW_DIR = Path(os.environ.get("FINAL_RAW_DIR", ROOT.parent / "data" / "raw"))
+# BTS 원자료 (step00 이 내려받는다). 다른 곳에 있으면 환경변수 BTS_RAW_DIR 로 지정.
+RAW_DIR = Path(os.environ.get("BTS_RAW_DIR", DATA_DIR / "raw"))
 
-ALL_DIRS = [DATA_DIR, RESULTS_DIR, FIGURE_DIR,
+ALL_DIRS = [DATA_DIR, RESULTS_DIR, LOG_DIR,
             LABEL_DIR, FEATURE_DIR, SCEN_DIR, PREP_DIR, MODEL_DIR]
 
 # --------------------------------------------------------------------------- #

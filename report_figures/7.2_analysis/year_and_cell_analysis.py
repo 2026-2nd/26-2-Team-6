@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 OUT = Path(__file__).parent
-SRC = OUT.parents[1] / "final" / "src"
+SRC = OUT.parents[1] / "src" / "shared"
 sys.path.insert(0, str(SRC))
 
 import common  # noqa: E402

@@ -16,7 +16,7 @@ import torch
 from torch import nn
 
 OUT = Path(__file__).resolve().parent
-sys.path.insert(0, str(OUT.parents[1] / "final" / "src"))
+sys.path.insert(0, str(OUT.parents[1] / "src" / "shared"))
 import common  # noqa: E402
 import config  # noqa: E402
 

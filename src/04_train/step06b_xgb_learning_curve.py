@@ -32,7 +32,7 @@ step06 과 같게 둔다 — 같은 설정, 같은 시드, 같은 조기 종료 
 
 step06 의 결과 파일을 덮어쓰지 않는다. 원래 실험을 그대로 남겨 두고 비교한다.
 
-실행  python src/step06b_xgb_long.py [--rounds 3000] [--only depth6|depth3]
+실행  python src/04_train/step06b_xgb_learning_curve.py [--rounds 3000] [--only depth6|depth3]
 """
 
 from __future__ import annotations
@@ -44,6 +44,11 @@ import time
 import numpy as np
 import pandas as pd
 import xgboost as xgb
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))  # 공통 모듈 경로
 
 import common
 import config

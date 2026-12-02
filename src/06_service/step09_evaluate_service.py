@@ -33,8 +33,8 @@
 사이여도 경계가 8개뿐이라 보수적으로 30분을 쓴다. 그래서 이행률은 위로 밀리고,
 그 과보수의 비용이 바로 '평균 보장 지연' 이다. 두 숫자는 같이 읽어야 한다.
 
-실행  python src/step09_service.py              평가 구간 (보고서에 쓰는 값)
-      python src/step09_service.py --split val  검증 구간에서 코드 경로만 점검
+실행  python src/06_service/step09_evaluate_service.py              평가 구간 (보고서에 쓰는 값)
+      python src/06_service/step09_evaluate_service.py --split val  검증 구간에서 코드 경로만 점검
 
 --split val 은 평가 구간을 열기 전에 계산이 제대로 돌아가는지 확인하는 용도다.
 결과 파일에 _val 이 붙어 따로 저장되므로 보고서용 수치와 섞이지 않는다.
@@ -48,6 +48,11 @@ import json
 import joblib
 import numpy as np
 import pandas as pd
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))  # 공통 모듈 경로
 
 import common
 import config

@@ -10,7 +10,7 @@ import joblib
 import pandas as pd
 
 OUT = Path(__file__).parent
-sys.path.insert(0, str(OUT.parents[1] / "final" / "src"))
+sys.path.insert(0, str(OUT.parents[1] / "src" / "shared"))
 import common  # noqa: E402
 import config  # noqa: E402
 

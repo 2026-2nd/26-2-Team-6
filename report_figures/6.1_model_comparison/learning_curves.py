@@ -1,7 +1,7 @@
 """6.1 과적합 확인 그래프 3장 (그래프 안 설명 없음, 점선 = 최종 모델).
-MLP: final/logs/06_mlp.log '넓게 (512, 128, 32)' 블록 (epoch 별)        -> 점선 epoch 7  (step06_best best_epoch)
-XGBoost: final/results/step06b_xgb_curve.csv '기준 depth6 eta0.05'      -> 점선 400라운드 (step06_best best_iteration)
-로지스틱: final/results/step06_search.csv C=0.1/1/10 (검증 곡선)          -> 점선 C=0.1   (step06_best C)
+MLP: outputs/logs/step06_mlp.log '넓게 (512, 128, 32)' 블록 (epoch 별)        -> 점선 epoch 7  (step06_best best_epoch)
+XGBoost: outputs/results/step06b_xgb_curve.csv '기준 depth6 eta0.05'      -> 점선 400라운드 (step06_best best_iteration)
+로지스틱: outputs/results/step06_search.csv C=0.1/1/10 (검증 곡선)          -> 점선 C=0.1   (step06_best C)
 """
 import re
 from pathlib import Path
@@ -12,8 +12,8 @@ import pandas as pd
 plt.rcParams["font.family"] = "Malgun Gothic"
 plt.rcParams["axes.unicode_minus"] = False
 OUT = Path(__file__).resolve().parent
-RES = OUT.parents[1] / "final" / "results"
-LOGS = OUT.parents[1] / "final" / "logs"
+RES = OUT.parents[1] / "outputs" / "results"
+LOGS = OUT.parents[1] / "outputs" / "logs"
 TRAIN, VAL = "#8894a6", "#2a6fdb"
 LT, LV = "학습 (2022–2024)", "검증 (2025)"
 
@@ -30,7 +30,7 @@ def finish(ax, path, xlabel):
 
 
 # MLP
-log = (LOGS / "06_mlp.log").read_text(encoding="utf-8")
+log = (LOGS / "step06_mlp.log").read_text(encoding="utf-8")
 block = log.split("MLP [넓게 (512, 128, 32)] 적합")[1].split("MLP [")[0]
 mlp = pd.DataFrame([(int(e), float(t), float(v)) for e, t, v in
                     re.findall(r"epoch (\d+): train ([\d.]+)\s+val ([\d.]+)", block)],

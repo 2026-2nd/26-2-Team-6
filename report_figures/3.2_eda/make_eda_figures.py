@@ -1,10 +1,10 @@
 """3.2 EDA 결과 — 보고서 3.2.1 ~ 3.2.6 의 그림과 표를 한 번에 만든다.
 
-실행   python report/3.2/eda.py          (저장소 어디서 실행해도 된다)
-읽기   final/data/scen/{2022~2026}.parquet   유형 라벨 후 분석 대상 (2022~2024 = 학습 구간)
-       final/results/step04_cause_share.csv
-       final/results/step04_airport_list.json
-쓰기   report/3.2/fig3_2_*.png, table3_2_*.csv
+실행   python report_figures/3.2_eda/make_eda_figures.py          (저장소 어디서 실행해도 된다)
+읽기   data/scen/{2022~2026}.parquet   유형 라벨 후 분석 대상 (2022~2024 = 학습 구간)
+       outputs/results/step04_cause_share.csv
+       outputs/results/step04_airport_list.json
+쓰기   report_figures/3.2_eda/fig3_2_*.png, table3_2_*.csv
 
 소절별 계산 범위
   3.2.1 도착 지연 분포          분석 대상 전체 7,990,969편 (2022~2026, 유형 라벨 후)
@@ -31,9 +31,9 @@ import pandas as pd
 from matplotlib.ticker import FuncFormatter
 
 OUT = Path(__file__).resolve().parent
-FINAL = OUT.parents[1] / "final"
-RES = FINAL / "results"
-SCEN = FINAL / "data" / "scen"
+ROOT = OUT.parents[1]
+RES = ROOT / "outputs" / "results"
+SCEN = ROOT / "data" / "scen"
 TRAIN_YEARS = (2022, 2023, 2024)
 ALL_YEARS = (2022, 2023, 2024, 2025, 2026)
 

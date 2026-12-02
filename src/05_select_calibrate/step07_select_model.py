@@ -17,7 +17,7 @@ CDF 보정오차는 **참고로만 적는다.** 확률의 정직성은 step08 �
 그것이 실제로 지켜졌는지는 step09 의 이행률이 재므로 선택 단계에서 또 쓰지
 않는다. 선택 지표를 둘로 두면 "어느 쪽으로 읽을지" 를 사후에 고를 수 있게 된다.
 
-실행  python src/step07_select.py
+실행  python src/05_select_calibrate/step07_select_model.py
 """
 
 from __future__ import annotations
@@ -26,6 +26,11 @@ import json
 
 import numpy as np
 import pandas as pd
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))  # 공통 모듈 경로
 
 import common
 import config

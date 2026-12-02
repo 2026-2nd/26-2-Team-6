@@ -33,7 +33,7 @@
 이 단계의 표는 적합 구간(검증)에서 잰 것이므로 진단용이다. 보정의 효과는
 step09 가 평가 구간에서 보정 전후로 재서 보고한다.
 
-실행  python src/step08_calibrate.py
+실행  python src/05_select_calibrate/step08_calibrate_probs.py
 """
 
 from __future__ import annotations
@@ -41,6 +41,11 @@ from __future__ import annotations
 import joblib
 import numpy as np
 import pandas as pd
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))  # 공통 모듈 경로
 
 import common
 import config

@@ -37,13 +37,18 @@
 7. 그 (공항, 날짜) 에 20편 미만이면 라벨하지 않고 **그 행을 버린다.** 몇 편으로
    그날을 규정할 수 없다. 출발지와 도착지 **둘 다** 라벨된 편만 남긴다.
 
-실행  python src/step03_scenario.py
+실행  python src/01_data/step03_make_day_types.py
 """
 
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))  # 공통 모듈 경로
 
 import config
 

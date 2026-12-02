@@ -25,7 +25,7 @@
 시각·공항·거리 같은 예약 시점 정보가 비어 있는 행. 지연이 큰 행은 제외하지
 않는다 — 긴 꼬리가 바로 우리가 맞혀야 하는 대상이다.
 
-실행  python src/step01_label.py
+실행  python src/01_data/step01_make_labels.py
 """
 
 from __future__ import annotations
@@ -34,6 +34,10 @@ import sys
 
 import numpy as np
 import pandas as pd
+
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))  # 공통 모듈 경로
 
 import config
 
@@ -119,7 +123,7 @@ def main() -> int:
 
     if not config.RAW_DIR.exists():
         print(f"원자료 폴더가 없습니다: {config.RAW_DIR}", file=sys.stderr)
-        print("환경변수 FINAL_RAW_DIR 로 경로를 지정하세요.", file=sys.stderr)
+        print("환경변수 BTS_RAW_DIR 로 경로를 지정하세요.", file=sys.stderr)
         return 1
 
     rows, counts = [], np.zeros(config.N_CLASS, dtype="int64")

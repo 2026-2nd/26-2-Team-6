@@ -25,13 +25,18 @@
    9월 첫 월요일, 준틴스 6/19, 독립기념일 7/4). 대체공휴일은 쓰지 않고 실제
    날짜를 쓴다.
 
-실행  python src/step02_features.py
+실행  python src/01_data/step02_make_derived_features.py
 """
 
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))  # 공통 모듈 경로
 
 import config
 

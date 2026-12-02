@@ -7,7 +7,7 @@
       results/step04_cell_counts.csv          25칸 편수 (분할별)
       results/step04_airport_coverage.csv     공항 누적 운항 비율
       results/step04_airport_list.json        ★ 원-핫할 공항 목록 (step05 가 읽는다)
-      figures/step04_cause_share.png          원인별 지연 비중 그림 (보고서 그림 2)
+      report_figures/3.2_eda/fig3_2_2_cause_share.png   원인별 지연 비중 (보고서 그림 2)
 
 설정값은 학습 연도만 보고 정한다
 --------------------------------
@@ -18,7 +18,7 @@
 불필요하게 넓어지고, 뒤쪽 공항은 학습 편수가 너무 적어 열 하나가 잡음이 된다.
 누적 운항이 AIRPORT_COVERAGE 를 덮는 지점에서 끊고 나머지는 '기타' 로 묶는다.
 
-실행  python src/step04_eda.py
+실행  python src/02_eda/step04_eda_airports_causes.py
 """
 
 from __future__ import annotations
@@ -27,6 +27,11 @@ import json
 
 import numpy as np
 import pandas as pd
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))  # 공통 모듈 경로
 
 import config
 import plotting
@@ -92,7 +97,7 @@ def main() -> int:
         ax.text(i, v + 0.005, f"{v:.1%}", ha="center", fontsize=9)
     ax.set_ylabel("지연 분 기준 비중")
     ax.set_title("step04 — 지연은 어디서 오는가")
-    fig.savefig(config.FIGURE_DIR / "step04_cause_share.png")
+    fig.savefig(config.REPORT_FIG_DIR / "3.2_eda" / "fig3_2_2_cause_share.png")
     plt.close(fig)
 
     # ------------------------------------------------------------------ #

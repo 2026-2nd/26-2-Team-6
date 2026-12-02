@@ -28,7 +28,7 @@ XGBoost 는 "ATL" 같은 범주를 그대로 먹는다. 반면 **선형 모델�
 구간에서만** 정하고 그 값을 검증·평가에 그대로 적용한다. 검증·평가 데이터를
 보고 정하면 그 구간의 정보가 변환기에 새어 든다.
 
-실행  python src/step05_preprocess.py
+실행  python src/03_preprocess/step05_build_design_matrices.py
 """
 
 from __future__ import annotations
@@ -43,6 +43,11 @@ from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))  # 공통 모듈 경로
 
 import config
 

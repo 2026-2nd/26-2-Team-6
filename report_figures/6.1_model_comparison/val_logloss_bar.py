@@ -7,7 +7,7 @@ plt.rcParams["font.family"] = "Malgun Gothic"
 plt.rcParams["axes.unicode_minus"] = False
 
 OUT = Path(__file__).parent
-RES = OUT.parents[1] / "final" / "results"
+RES = OUT.parents[1] / "outputs" / "results"
 
 best = pd.read_csv(RES / "step06_best.csv", encoding="utf-8-sig")
 name = {"로지스틱": "로지스틱 회귀", "xgboost": "XGBoost", "MLP": "MLP"}

@@ -5,8 +5,8 @@
     python run_all.py --only 9     9단계만
     python run_all.py --list       단계 목록만 보기
 
-원자료(BTS)는 이 프로젝트에서 받지 않는다. 이미 내려받아 둔 것을 읽는다 —
-경로는 src/config.py 의 RAW_DIR, 환경변수 FINAL_RAW_DIR 로 덮어쓸 수 있다.
+원자료(BTS)는 이미 내려받아 둔 data/raw/ 를 읽는다 —
+경로는 src/shared/config.py 의 RAW_DIR, 환경변수 BTS_RAW_DIR 로 덮어쓸 수 있다.
 """
 
 from __future__ import annotations
@@ -20,15 +20,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 STEPS = [
-    (1, "step01_label.py", "정제 + 10구간 정답", "~3분"),
-    (2, "step02_features.py", "파생 변수 2개", "~2분"),
-    (3, "step03_scenario.py", "그날의 유형 2열 + 라벨 불가 행 제거", "~4분"),
-    (4, "step04_eda.py", "EDA, 공항 목록 결정", "~2분"),
-    (5, "step05_preprocess.py", "설계행렬 두 벌", "~3분"),
-    (6, "step06_train.py", "3개 모델 학습·튜닝", "~3시간"),
-    (7, "step07_select.py", "모델 1개 선정", "~1분"),
-    (8, "step08_calibrate.py", "확률 보정", "~1분"),
-    (9, "step09_service.py", "서비스 검증 (전체 + 25칸)", "~5분"),
+    (1, "01_data/step01_make_labels.py", "정제 + 10구간 정답", "~3분"),
+    (2, "01_data/step02_make_derived_features.py", "파생 변수 2개", "~2분"),
+    (3, "01_data/step03_make_day_types.py", "그날의 유형 2열 + 라벨 불가 행 제거", "~4분"),
+    (4, "02_eda/step04_eda_airports_causes.py", "EDA, 공항 목록 결정", "~2분"),
+    (5, "03_preprocess/step05_build_design_matrices.py", "설계행렬 두 벌", "~3분"),
+    (6, "04_train/step06_train_three_models.py", "3개 모델 학습·튜닝", "~3시간"),
+    (7, "05_select_calibrate/step07_select_model.py", "모델 1개 선정", "~1분"),
+    (8, "05_select_calibrate/step08_calibrate_probs.py", "확률 보정", "~1분"),
+    (9, "06_service/step09_evaluate_service.py", "서비스 검증 (전체 + 25칸)", "~5분"),
 ]
 
 
@@ -41,7 +41,7 @@ def main() -> int:
 
     if args.list:
         for number, script, what, span in STEPS:
-            print(f"  {number:>2}  {script:<24} {what}  ({span})")
+            print(f"  {number:>2}  {script:<48} {what}  ({span})")
         return 0
 
     if args.only:

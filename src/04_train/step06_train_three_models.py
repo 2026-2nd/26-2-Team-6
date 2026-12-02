@@ -24,7 +24,7 @@
 
 과적합·과소적합은 학습 log loss 와 검증 log loss 를 나란히 적어 확인한다.
 
-실행  python src/step06_train.py [--only xgboost|logistic|mlp]
+실행  python src/04_train/step06_train_three_models.py [--only xgboost|logistic|mlp]
 """
 
 from __future__ import annotations
@@ -37,6 +37,11 @@ import joblib
 import numpy as np
 import pandas as pd
 import xgboost as xgb
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))  # 공통 모듈 경로
 
 import common
 import config

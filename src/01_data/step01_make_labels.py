@@ -2,8 +2,8 @@
 
 읽기  {RAW_DIR}/{year}_{mm}.parquet          BTS On-Time Performance (이미 받아 둔 것)
 쓰기  data/label/{year}_{mm}.parquet         정제된 편 + y_class
-      results/step01_rows.csv                연도별 편수와 제외된 행
-      results/step01_class_distribution.csv  10구간 분포
+      outputs/results/step01_rows.csv                연도별 편수와 제외된 행
+      outputs/results/step01_class_distribution.csv  10구간 분포
 
 정답을 만드는 규칙
 ------------------

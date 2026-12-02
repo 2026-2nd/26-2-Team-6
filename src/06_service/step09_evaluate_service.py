@@ -1,11 +1,11 @@
 """step09 — 평가 구간을 한 번 열어 서비스가 약속을 지켰는지 센다.
 
-읽기  results/step07_decision.json, data/model/calibrator.joblib, data/prep/test_*
-쓰기  results/step09_calibration_test.csv  보정 전후 (보고서 6.2)
-      results/step09_overall.csv           표 1 — 전체
-      results/step09_cell_rate.csv         표 2 — 조합별 이행률 (+ 편수)
-      results/step09_cell_delay.csv        표 3 — 조합별 평균 보장 지연·보장 불가
-      results/step09_example_flight.csv    한 편의 25칸 (서비스 화면 예시)
+읽기  outputs/results/step07_decision.json, data/model/calibrator.joblib, data/prep/test_*
+쓰기  outputs/results/step09_calibration_test.csv  보정 전후 (보고서 6.2)
+      outputs/results/step09_overall.csv           표 1 — 전체
+      outputs/results/step09_cell_rate.csv         표 2 — 조합별 이행률 (+ 편수)
+      outputs/results/step09_cell_delay.csv        표 3 — 조합별 평균 보장 지연·보장 불가
+      outputs/results/step09_example_flight.csv    한 편의 25칸 (서비스 화면 예시)
 
 평가 구간은 여기서 한 번만 열린다
 ---------------------------------

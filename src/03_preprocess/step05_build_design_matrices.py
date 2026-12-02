@@ -1,13 +1,13 @@
 """step05 — 설계행렬을 두 벌 만든다. 트리용과 선형·MLP용.
 
-읽기  data/scen/{year}.parquet, results/step04_airport_list.json
+읽기  data/scen/{year}.parquet, outputs/results/step04_airport_list.json
 쓰기  data/prep/{split}_tree.parquet     13열 — XGBoost 가 그대로 먹는다
       data/prep/{split}_linear.npz       희소 원-핫 — 로지스틱·MLP 용
       data/prep/{split}_y.npy            정답 (10구간)
       data/prep/{split}_meta.parquet     채점에 필요한 열 (모델 입력 아님)
       data/prep/preprocessor.joblib      학습 구간에서만 적합한 변환기
-      results/step05_columns.json        열 이름과 개수
-      results/step05_shapes.csv          분할별 크기
+      outputs/results/step05_columns.json        열 이름과 개수
+      outputs/results/step05_shapes.csv          분할별 크기
 
 같은 13열인데 모델에 따라 폭이 다르다
 --------------------------------------

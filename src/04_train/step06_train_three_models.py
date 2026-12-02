@@ -3,8 +3,8 @@
 읽기  data/prep/
 쓰기  data/model/{family}_best.*            계열별 가장 좋은 모델
       data/model/val_probs_{family}.npy     그 모델의 검증 구간 예측
-      results/step06_search.csv             모든 적합의 기록
-      results/step06_best.csv               계열별 채택 설정
+      outputs/results/step06_search.csv             모든 적합의 기록
+      outputs/results/step06_best.csv               계열별 채택 설정
 
 탐색은 '한 번에 하나씩'
 -----------------------

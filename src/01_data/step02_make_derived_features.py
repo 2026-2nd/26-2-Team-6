@@ -2,8 +2,8 @@
 
 읽기  data/label/{year}_{mm}.parquet
 쓰기  data/feature/{year}_{mm}.parquet      step01 의 열 + 파생 2열
-      results/step02_holidays.csv           쓴 공휴일 목록
-      results/step02_feature_summary.csv    두 변수의 요약
+      outputs/results/step02_holidays.csv           쓴 공휴일 목록
+      outputs/results/step02_feature_summary.csv    두 변수의 요약
 
 두 변수 모두 예약 시점에 알 수 있는 값이다
 -------------------------------------------

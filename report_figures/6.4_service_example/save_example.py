@@ -1,4 +1,4 @@
-"""선택한 예시 편(평가 2026 행 939154)의 25조합 결과와 정답 조합의 누적확률을 저장한다."""
+"""6.4 선택한 예시 편(평가 2026 행 939154)의 25조합 결과와 정답 조합의 누적확률을 저장한다."""
 import runpy
 from pathlib import Path
 import numpy as np, pandas as pd

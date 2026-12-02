@@ -1,3 +1,8 @@
+"""6.1 모델별 검증 Log Loss 막대그래프 (보고서 그림 10).
+
+읽기  outputs/results/step06_best.csv   계열별 채택 설정의 검증 log loss
+쓰기  report_figures/6.1_model_comparison/fig6_1_val_logloss.png
+"""
 from pathlib import Path
 
 import matplotlib.pyplot as plt

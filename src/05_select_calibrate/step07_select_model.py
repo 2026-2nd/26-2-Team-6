@@ -1,8 +1,8 @@
 """step07 — 선언한 규칙 하나로 모델을 고른다.
 
-읽기  data/model/val_probs_{family}.npy, results/step06_best.csv
-쓰기  results/step07_selection.csv     계열별 지표
-      results/step07_decision.json     ★ 채택된 계열 (step08·09 가 읽는다)
+읽기  data/model/val_probs_{family}.npy, outputs/results/step06_best.csv
+쓰기  outputs/results/step07_selection.csv     계열별 지표
+      outputs/results/step07_decision.json     ★ 채택된 계열 (step08·09 가 읽는다)
 
 규칙 (숫자를 보기 전에 정했다)
 ------------------------------

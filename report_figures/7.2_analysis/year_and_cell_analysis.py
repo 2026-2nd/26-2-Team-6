@@ -12,6 +12,8 @@ sys.path.insert(0, str(SRC))
 import common  # noqa: E402
 import config  # noqa: E402
 
+config.set_seeds()  # 난수 고정 (SEED=42)
+
 NAMES = config.SCENARIO_NAMES
 cal = joblib.load(config.MODEL_DIR / "calibrator.joblib")
 
@@ -82,3 +84,22 @@ pd.DataFrame([{
     "0.85 이상 비율": round(float((reached >= 0.85).mean()), 4),
 }]).to_csv(OUT / "test_reached_prob.csv", index=False, encoding="utf-8-sig")
 print(open(OUT / "test_reached_prob.csv", encoding="utf-8-sig").read())
+
+# 4) 7.2.3 칸별 '올려 잡기 초과분'과 '모델이 말한 확률 - 실제 이행률', 평가 2026
+#    올려 잡기 초과분 = 보장 경계에서의 보정 누적확률 평균 - 0.80
+#    말한 확률 - 실제 = 보장 경계에서의 보정 누적확률 평균 - 실제 이행률 (step09 와 같은 판정)
+reached_all = curve[np.arange(len(curve)), idx]
+delay = meta["arr_delay_min"].to_numpy("float64")
+kept = (y < config.NOARRIVE) & (delay <= guaranteed)
+so, sd = meta["scen_origin"].to_numpy(), meta["scen_dest"].to_numpy()
+rows = []
+for name_o, name_d, m in ([("전체", "전체", has)] +
+                          [(NAMES[o], NAMES[d], (so == o) & (sd == d) & has)
+                           for o in range(5) for d in range(5)]):
+    said, actual = float(reached_all[m].mean()), float(kept[m].mean())
+    rows.append({"출발지 유형": name_o, "도착지 유형": name_d, "약속 가능 편수": int(m.sum()),
+                 "보장 경계 누적확률 평균": round(said, 4), "실제 이행률": round(actual, 4),
+                 "올려 잡기 초과분": round(said - config.CONFIDENCE, 4),
+                 "말한 확률 - 실제 이행률": round(said - actual, 4)})
+pd.DataFrame(rows).to_csv(OUT / "test_cell_promise_gap.csv", index=False, encoding="utf-8-sig")
+print(pd.DataFrame(rows).to_string(index=False))

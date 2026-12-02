@@ -1,0 +1,53 @@
+[21:07:11] 학습 4,737,994 편 / 검증 1,628,703 편
+[21:07:12] MLP [기준 (256, 64) lr0.0003] 적합 ...
+C:\Users\user\Desktop\26-2-Team-6\final\src\step06_train.py:204: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  running += float(loss) * len(idx)
+[21:07:50]     epoch 1: train 1.437790  val 1.374236
+[21:08:29]     epoch 2: train 1.351035  val 1.362272
+[21:09:08]     epoch 3: train 1.342529  val 1.357977
+[21:09:47]     epoch 4: train 1.337213  val 1.355492
+[21:10:27]     epoch 5: train 1.333582  val 1.353733
+[21:11:06]     epoch 6: train 1.330633  val 1.352690
+[21:11:45]     epoch 7: train 1.328355  val 1.351934
+[21:12:24]     epoch 8: train 1.326340  val 1.352670
+[21:12:26]   train 1.328355  val 1.351934  (epoch 7, 314.6s)
+[21:12:26] MLP [넓게 (512, 128, 32)] 적합 ...
+[21:13:55]     epoch 1: train 1.454524  val 1.372066
+[21:15:24]     epoch 2: train 1.350528  val 1.359728
+[21:16:52]     epoch 3: train 1.339990  val 1.355693
+[21:18:22]     epoch 4: train 1.333445  val 1.354491
+[21:19:51]     epoch 5: train 1.328658  val 1.351643
+[21:21:21]     epoch 6: train 1.324873  val 1.351181
+[21:22:52]     epoch 7: train 1.321718  val 1.351091
+[21:24:22]     epoch 8: train 1.319119  val 1.352571
+[21:24:27]   train 1.321718  val 1.351091  (epoch 7, 720.2s)
+[21:24:27] MLP [lr 0.001] 적합 ...
+[21:25:06]     epoch 1: train 1.385064  val 1.361634
+[21:25:46]     epoch 2: train 1.337800  val 1.354110
+[21:26:25]     epoch 3: train 1.329888  val 1.353347
+[21:27:04]     epoch 4: train 1.325262  val 1.352979
+[21:27:44]     epoch 5: train 1.322081  val 1.352486
+[21:28:23]     epoch 6: train 1.319512  val 1.352235
+[21:29:02]     epoch 7: train 1.317440  val 1.352207
+[21:29:42]     epoch 8: train 1.315769  val 1.353632
+[21:29:44]   train 1.31744  val 1.352207  (epoch 7, 317.6s)
+
+=== 탐색 기록 ===
+ family                    설정    C  train_log_loss  val_log_loss  iterations converged  fit_seconds  max_depth  eta  best_iteration         hidden     lr   params  best_epoch
+   로지스틱                 C=0.1  0.1        1.353972      1.373743       145.0      True        215.5        NaN  NaN             NaN            NaN    NaN      NaN         NaN
+   로지스틱                 C=1.0  1.0        1.353969      1.373779       144.0      True        205.5        NaN  NaN             NaN            NaN    NaN      NaN         NaN
+   로지스틱                C=10.0 10.0        1.353976      1.373755       146.0      True        317.2        NaN  NaN             NaN            NaN    NaN      NaN         NaN
+xgboost     기준 depth6 eta0.05  NaN        1.300321      1.351794         NaN       NaN       1329.4        6.0 0.05           400.0            NaN    NaN      NaN         NaN
+xgboost               depth 3  NaN        1.334428      1.360516         NaN       NaN        776.0        3.0 0.05           400.0            NaN    NaN      NaN         NaN
+xgboost              depth 10  NaN        1.251498      1.352833         NaN       NaN       1263.4       10.0 0.05           204.0            NaN    NaN      NaN         NaN
+xgboost              eta 0.10  NaN        1.293036      1.352147         NaN       NaN        955.4        6.0 0.10           283.0            NaN    NaN      NaN         NaN
+    MLP 기준 (256, 64) lr0.0003  NaN        1.328355      1.351934         NaN       NaN        314.6        NaN  NaN             NaN      (256, 64) 0.0003 106698.0         7.0
+    MLP     넓게 (512, 128, 32)  NaN        1.321718      1.351091         NaN       NaN        720.2        NaN  NaN             NaN (512, 128, 32) 0.0003 249322.0         7.0
+    MLP              lr 0.001  NaN        1.317440      1.352207         NaN       NaN        317.6        NaN  NaN             NaN      (256, 64) 0.0010 106698.0         7.0
+
+=== 계열별 채택 ===
+ family                설정   C  train_log_loss  val_log_loss  iterations converged  fit_seconds  max_depth  eta  best_iteration         hidden     lr   params  best_epoch
+   로지스틱             C=0.1 0.1        1.353972      1.373743       145.0      True        215.5        NaN  NaN             NaN            NaN    NaN      NaN         NaN
+xgboost 기준 depth6 eta0.05 NaN        1.300321      1.351794         NaN       NaN       1329.4        6.0 0.05           400.0            NaN    NaN      NaN         NaN
+    MLP 넓게 (512, 128, 32) NaN        1.321718      1.351091         NaN       NaN        720.2        NaN  NaN             NaN (512, 128, 32) 0.0003 249322.0         7.0

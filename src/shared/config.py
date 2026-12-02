@@ -44,6 +44,8 @@ SEED = 42
 def set_seeds(seed: int = SEED) -> None:
     """파이썬·numpy·torch 의 난수를 모두 고정한다."""
     random.seed(seed)
+    # PYTHONHASHSEED 는 이미 시작된 프로세스에는 효과가 없다. 자식 프로세스용이며,
+    # run_all.py 가 각 스크립트를 실행하기 전에 같은 값으로 지정한다.
     os.environ["PYTHONHASHSEED"] = str(seed)
     try:
         import numpy as np

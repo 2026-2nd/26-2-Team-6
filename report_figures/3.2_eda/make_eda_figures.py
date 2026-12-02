@@ -108,7 +108,7 @@ def heatmap(m: pd.DataFrame, name: str, cbar_label: str, fmt: str,
         s.set_visible(False)
     cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
     cb.set_label(cbar_label)
-    cb.ax.yaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:,.{0 if hi > 10 else 1}f}"))
+    cb.ax.yaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:,.{0 if hi > 10 else 1 if hi >= 1 else 2}f}"))
     cb.outline.set_visible(False)
     save_fig(fig, name)
 
@@ -227,7 +227,7 @@ def s325_airport_coverage() -> None:
 
 
 # --------------------------------------------------------------------------- #
-# 3.2.6 변수와 타깃의 관계 — 어떤 변수가 타깃과 관련이 크고, 입력끼리 겹치는지
+# 3.2.6 변수와 타깃의 관계 — 어떤 변수가 타깃(10구간)과 관련이 큰지
 # --------------------------------------------------------------------------- #
 def cramers_v(a: np.ndarray, b: np.ndarray) -> float:
     """두 범주 변수의 연관 (0 = 무관, 1 = 한쪽이 다른 쪽을 완전히 결정)."""
@@ -250,7 +250,7 @@ def s326_feature_relations(d: pd.DataFrame) -> None:
              for c in FEATS}
     names = [LABEL[c] for c in FEATS]
 
-    # 1) 입력 → 타깃
+    # 입력 → 타깃
     target = (pd.DataFrame({"변수": names,
                             "Cramér's V": [round(cramers_v(codes[c], d["y_class"].to_numpy()), 4)
                                            for c in FEATS]})
@@ -258,33 +258,9 @@ def s326_feature_relations(d: pd.DataFrame) -> None:
     save_csv(target, "table3_2_6_feature_target.csv")
     print("\n[3.2.6] 변수와 타깃(10구간)의 Cramér's V (학습 구간)\n" + target.to_string(index=False))
 
-    fig, ax = plt.subplots(figsize=(7, 4.8), dpi=200)
-    t = target.iloc[::-1]
-    bars = ax.barh(t["변수"], t["Cramér's V"], color=BLUE, height=0.6, zorder=3)
-    for b, v in zip(bars, t["Cramér's V"]):
-        ax.text(v + 0.003, b.get_y() + b.get_height() / 2, f"{v:.3f}", va="center", fontsize=9)
-    ax.set_xlabel("타깃(10구간)과의 Cramér's V")
-    ax.set_xlim(0, t["Cramér's V"].max() * 1.15)
-    clean_axes(ax, "x")
-    save_fig(fig, "fig3_2_6_feature_target.png")
-
-    # 2) 입력끼리 Cramér's V
-    n = len(FEATS)
-    cv = np.eye(n)
-    for i in range(n):
-        for j in range(i + 1, n):
-            cv[i, j] = cv[j, i] = cramers_v(codes[FEATS[i]], codes[FEATS[j]])
-    cv = pd.DataFrame(cv, index=names, columns=names).round(3)
-    save_csv(cv, "table3_2_6_feature_cramers_v.csv", index=True)
-    heatmap(cv, "fig3_2_6_feature_cramers_v.png", "Cramér's V", ".2f",
-            vmin=0, vmax=1, size=(8.6, 7.2), rotate_x=True)
-
-    pairs = sorted(((names[i], names[j], cv.iat[i, j])
-                    for i in range(n) for j in range(i + 1, n)), key=lambda x: -x[2])
-    print("\n입력끼리 Cramér's V 상위 5쌍")
-    for a, b, v in pairs[:5]:
-        print(f"  {a} – {b}: {v:.3f}")
-
+    # 보고서 3.2.6 그림: 변수별 타깃(10구간)과의 Cramér's V 히트맵 (변수 13개 × 타깃 1열, 큰 순서)
+    m = target.set_index("변수")[["Cramér's V"]].rename(columns={"Cramér's V": "도착 지연\n(10구간)"})
+    heatmap(m, "fig3_2_6_feature_target.png", "Cramér's V", ".3f", vmin=0, size=(4.4, 6.4))
 
 
 def main() -> None:

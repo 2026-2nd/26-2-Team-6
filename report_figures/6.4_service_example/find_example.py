@@ -20,6 +20,8 @@ sys.path.insert(0, str(OUT.parents[1] / "src" / "shared"))
 import common  # noqa: E402
 import config  # noqa: E402
 
+config.set_seeds()  # 난수 고정 (SEED=42)
+
 NAMES = config.SCENARIO_NAMES
 cal = joblib.load(config.MODEL_DIR / "calibrator.joblib")
 PAIRS = [(o, d) for o in range(5) for d in range(5)]

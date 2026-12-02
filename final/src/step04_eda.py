@@ -7,7 +7,7 @@
       results/step04_cell_counts.csv          25칸 편수 (분할별)
       results/step04_airport_coverage.csv     공항 누적 운항 비율
       results/step04_airport_list.json        ★ 원-핫할 공항 목록 (step05 가 읽는다)
-      figures/step04_*.png                    그림 5장
+      figures/step04_cause_share.png          원인별 지연 비중 그림 (보고서 그림 2)
 
 설정값은 학습 연도만 보고 정한다
 --------------------------------
@@ -71,17 +71,6 @@ def main() -> int:
     print("=== 10구간 분포 ===")
     print(dist.to_string())
 
-    fig, ax = plt.subplots(figsize=(9, 4.2))
-    x = np.arange(config.N_CLASS)
-    for i, split in enumerate(config.SPLITS):
-        ax.bar(x + (i - 1) * 0.27, dist[split], 0.27, label=split)
-    ax.set_xticks(x, config.CLASS_NAMES, rotation=40, ha="right")
-    ax.set_ylabel("비율")
-    ax.set_title("step04 — 10구간 정답 분포 (소수의 큰 지연이 긴 꼬리를 만든다)")
-    ax.legend()
-    fig.savefig(config.FIGURE_DIR / "step04_class_distribution.png")
-    plt.close(fig)
-
     # ------------------------------------------------------------------ #
     # 2. 원인별 지연 분 비중 — 유형 변수를 만드는 근거
     # ------------------------------------------------------------------ #
@@ -120,15 +109,6 @@ def main() -> int:
     print(hour[hour["crs_dep_hour"].isin([5, 8, 11, 14, 17, 20, 23])]
           .to_string(index=False))
 
-    fig, ax = plt.subplots(figsize=(8.4, 4.2))
-    ax.plot(hour["crs_dep_hour"], hour["정시율"], "o-", color="#2b8a3e")
-    ax.set_xlabel("예정 출발 시각 (시)")
-    ax.set_ylabel("15분 이내 도착률")
-    ax.set_title("step04 — 하루 동안 정시율이 어떻게 변하는가 (직선이 아니다)")
-    ax.set_xticks(range(0, 24, 2))
-    fig.savefig(config.FIGURE_DIR / "step04_hour_ontime.png")
-    plt.close(fig)
-
     # ------------------------------------------------------------------ #
     # 4. 25칸 편수 — 얇은 칸의 신뢰도
     # ------------------------------------------------------------------ #
@@ -150,24 +130,6 @@ def main() -> int:
     print(f"\n=== 테스트 25칸 편수 (판단 불가 기준 {config.MIN_CELL_FLIGHTS:,}편 "
           f"미만 = {thin}칸) ===")
     print(test_cells.to_string())
-
-    fig, ax = plt.subplots(figsize=(6.8, 5.4))
-    values = test_cells.to_numpy(dtype="float64")
-    im = ax.imshow(values, cmap="Blues")
-    ax.set_xticks(range(5), config.SCENARIO_NAMES, rotation=35, ha="right")
-    ax.set_yticks(range(5), config.SCENARIO_NAMES)
-    ax.set_xlabel("도착지 유형")
-    ax.set_ylabel("출발지 유형")
-    for i in range(5):
-        for j in range(5):
-            ax.text(j, i, f"{int(values[i, j]):,}", ha="center", va="center",
-                    fontsize=8,
-                    color="white" if values[i, j] > values.max() / 2 else "black")
-    ax.grid(False)
-    fig.colorbar(im, ax=ax, shrink=0.8)
-    ax.set_title("step04 — 테스트 연도 25칸 편수")
-    fig.savefig(config.FIGURE_DIR / "step04_cell_counts.png")
-    plt.close(fig)
 
     # ------------------------------------------------------------------ #
     # 5. 공항을 몇 개로 끊을지 — 학습 연도만 보고 정한다
@@ -214,18 +176,6 @@ def main() -> int:
     print(f"  (비교) 누적 {config.AIRPORT_COVERAGE:.0%} 규칙 → {coverage_n}개, "
           f"운항 {int(appearance.iloc[coverage_n - 1]):,}편짜리 공항까지 묶인다")
 
-    fig, ax = plt.subplots(figsize=(8, 4.2))
-    ax.plot(coverage["순위"], coverage["누적비율"], color="#4c6ef5")
-    ax.axhline(config.AIRPORT_COVERAGE, color="#adb5bd", ls="--", lw=1.2,
-               label=f"누적 {config.AIRPORT_COVERAGE:.0%} (쓰지 않음)")
-    ax.axvline(keep_n, color="red", ls=":", lw=1.4,
-               label=f"채택: 운항 {config.MIN_AIRPORT_FLIGHTS:,}편 이상 = {keep_n}개")
-    ax.set_xlabel("공항 순위 (운항 많은 순)")
-    ax.set_ylabel("누적 운항 비율")
-    ax.set_title("step04 — 공항을 몇 개로 끊을지 (학습 연도만 보고 결정)")
-    ax.legend()
-    fig.savefig(config.FIGURE_DIR / "step04_airport_coverage.png")
-    plt.close(fig)
     return 0
 
 

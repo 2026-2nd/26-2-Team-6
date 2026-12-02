@@ -3,7 +3,6 @@
 읽기  results/step07_decision.json, data/model/val_probs_{family}.npy
 쓰기  data/model/calibrator.joblib        ★ step09 가 테스트에 적용한다
       results/step08_reliability.csv      경계별 '말한 확률 vs 실제 비율'
-      figures/step08_reliability.png
 
 무엇을 고치는가
 ---------------
@@ -45,14 +44,11 @@ import pandas as pd
 
 import common
 import config
-import plotting
-from plotting import plt
 
 
 def main() -> int:
     config.set_seeds()
     config.ensure_dirs()
-    plotting.setup()
 
     decision = common.winner()
     family, label = decision["chosen_family"], decision["chosen_label"]
@@ -93,22 +89,6 @@ def main() -> int:
           f"  →  후 "
           f"{common.cdf_calibration_error(after, y_val, delay_val):.6f}")
 
-    fig, ax = plt.subplots(figsize=(7.2, 5))
-    ax.plot([0, 1], [0, 1], "k--", lw=1, label="완벽한 눈금")
-    ax.plot(table["보정 전 평균 확률"], table["실제 비율"], "o-",
-            color="#adb5bd", label="보정 전")
-    ax.plot(table["보정 후 평균 확률"], table["실제 비율"], "s-",
-            color="#2b8a3e", label="보정 후")
-    for _, row in table.iterrows():
-        ax.annotate(f"{int(row['경계(분)'])}분",
-                    (row["보정 후 평균 확률"], row["실제 비율"]),
-                    textcoords="offset points", xytext=(6, -10), fontsize=8)
-    ax.set_xlabel("모델이 말한 평균 확률")
-    ax.set_ylabel("실제로 그 안에 도착한 비율")
-    ax.set_title("step08 — 눈금이 맞는가 (검증 2025, 적합 구간)")
-    ax.legend()
-    fig.savefig(config.FIGURE_DIR / "step08_reliability.png")
-    plt.close(fig)
     return 0
 
 

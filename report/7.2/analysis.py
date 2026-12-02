@@ -68,15 +68,7 @@ for o in range(5):
                      "60분 경계 예측-실제": round(float(errs[3]), 6)})
 pd.DataFrame(rows).to_csv(OUT / "test_cell_calibration.csv", index=False, encoding="utf-8-sig")
 
-# 3) 학습 구간 25칸 편수
-meta = common.load_meta("train")
-ct = pd.crosstab(meta["scen_origin"].map(dict(enumerate(NAMES))),
-                 meta["scen_dest"].map(dict(enumerate(NAMES)))).reindex(index=NAMES, columns=NAMES)
-ct.to_csv(OUT / "train_cell_counts.csv", encoding="utf-8-sig")
-(ct / ct.values.sum()).round(4).to_csv(OUT / "train_cell_share.csv", encoding="utf-8-sig")
-print("done")
-
-# 4) 보장 경계에서의 보정 누적확률 (0.80 을 얼마나 넘겨서 닿는가), 평가 2026
+# 3) 보장 경계에서의 보정 누적확률 (0.80 을 얼마나 넘겨서 닿는가), 평가 2026
 y = common.load_y("test")
 meta = common.load_meta("test")
 curve = cal.transform(common.predict_split("mlp", "test"))

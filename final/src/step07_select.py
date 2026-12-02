@@ -3,7 +3,6 @@
 읽기  data/model/val_probs_{family}.npy, results/step06_best.csv
 쓰기  results/step07_selection.csv     계열별 지표
       results/step07_decision.json     ★ 채택된 계열 (step08·09 가 읽는다)
-      figures/step07_selection.png
 
 규칙 (숫자를 보기 전에 정했다)
 ------------------------------
@@ -30,8 +29,6 @@ import pandas as pd
 
 import common
 import config
-import plotting
-from plotting import plt
 
 FAMILIES = {"xgboost": "XGBoost", "logistic": "로지스틱", "mlp": "MLP"}
 
@@ -39,7 +36,6 @@ FAMILIES = {"xgboost": "XGBoost", "logistic": "로지스틱", "mlp": "MLP"}
 def main() -> int:
     config.set_seeds()
     config.ensure_dirs()
-    plotting.setup()
 
     y_val = common.load_y("val")
     delay_val = common.load_meta("val")["arr_delay_min"].to_numpy(dtype="float64")
@@ -96,19 +92,6 @@ def main() -> int:
     print(f"\n채택: {winner_label} ({chosen_setting.get(winner_key, '')}) — "
           f"2위와의 차이 {gap:.6f}")
 
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
-    for ax, column, title in (
-            (axes[0], "val_log_loss", "검증 log loss (낮을수록 좋음) ← 선택 지표"),
-            (axes[1], "cdf_보정오차(참고)", "CDF 보정오차 (참고용)")):
-        colours = ["#2b8a3e" if c else "#adb5bd" for c in table["채택"]]
-        ax.bar(table["family"], table[column], color=colours)
-        for i, v in enumerate(table[column]):
-            ax.text(i, v, f"{v:.5f}", ha="center", va="bottom", fontsize=9)
-        ax.set_title(title, fontsize=10)
-        ax.set_ylim(0, max(table[column]) * 1.18)
-    fig.suptitle("step07 — 모델 선택", fontsize=11)
-    fig.savefig(config.FIGURE_DIR / "step07_selection.png")
-    plt.close(fig)
     return 0
 
 

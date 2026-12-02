@@ -3,12 +3,12 @@
 실행   python report/3.2/eda.py          (저장소 어디서 실행해도 된다)
 읽기   final/data/scen/{2022~2026}.parquet   유형 라벨 후 분석 대상 (2022~2024 = 학습 구간)
        final/results/step04_cause_share.csv
-       final/results/step04_airport_coverage.csv, step04_airport_list.json
+       final/results/step04_airport_list.json
 쓰기   report/3.2/fig3_2_*.png, table3_2_*.csv
 
 소절별 계산 범위
   3.2.1 도착 지연 분포          분석 대상 전체 7,990,969편 (2022~2026, 유형 라벨 후)
-  3.2.2 원인별 누적 지연 시간   분석 대상 전체 7,990,969편 (step04 결과를 그대로 그림)
+  3.2.2 원인별 누적 지연 시간   분석 대상 전체 7,990,969편 (표만 만든다. 보고서 그림 2는 step04 가 만든다)
   3.2.3 예정 시각의 입력 방식   학습 구간만
   3.2.4 유형 조합별 데이터 양   학습 구간만
   3.2.5 공항별 운항 기록        학습 구간만 (step04 가 정한 공항 목록)
@@ -157,15 +157,6 @@ def s322_cause_share() -> None:
     save_csv(t, "table3_2_2_cause_share.csv")
     print("\n[3.2.2] 원인별 누적 지연 시간 (2022~2026)\n" + t.to_string(index=False))
 
-    fig, ax = plt.subplots(figsize=(6.4, 4.2), dpi=200)
-    bars = ax.bar(t["원인"], t["비중(%)"], color=BLUE, width=0.6, zorder=3)
-    for b, v in zip(bars, t["비중(%)"]):
-        ax.text(b.get_x() + b.get_width() / 2, v + 0.6, f"{v:.2f}",
-                ha="center", va="bottom", fontsize=9)
-    ax.set_ylim(0, t["비중(%)"].max() * 1.15)
-    ax.set_ylabel("누적 지연 시간 비중 (%)")
-    clean_axes(ax)
-    save_fig(fig, "fig3_2_2_cause_share.png")
 
 
 # --------------------------------------------------------------------------- #
@@ -220,7 +211,6 @@ def s324_cell_coverage(d: pd.DataFrame) -> None:
 # 3.2.5 공항별 운항 기록 — 공항을 몇 개까지 개별 범주로 둘지
 # --------------------------------------------------------------------------- #
 def s325_airport_coverage() -> None:
-    c = pd.read_csv(RES / "step04_airport_coverage.csv", encoding="utf-8-sig")
     info = json.loads((RES / "step04_airport_list.json").read_text(encoding="utf-8"))
     keep = info["n_airports_kept"]
     summary = pd.DataFrame({
@@ -234,16 +224,6 @@ def s325_airport_coverage() -> None:
     save_csv(summary, "table3_2_5_airport_summary.csv")
     print("\n[3.2.5] 공항별 운항 기록 (학습 구간)\n" + summary.to_string(index=False))
 
-    fig, ax = plt.subplots(figsize=(8, 4.2), dpi=200)
-    ax.plot(c["순위"], c["운항수"], color=BLUE, zorder=3)
-    ax.axhline(info["min_flights"], color=GREY, ls="--", lw=1, zorder=2)
-    ax.set_yscale("log")
-    ax.set_xlim(0, len(c) + 1)
-    ax.set_xlabel("공항 순위 (운항 많은 순)")
-    ax.set_ylabel("학습 구간 출발·도착 편수 (로그)")
-    ax.yaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:,.0f}"))
-    clean_axes(ax, "both")
-    save_fig(fig, "fig3_2_5_airport_flights.png")
 
 
 # --------------------------------------------------------------------------- #
@@ -305,13 +285,6 @@ def s326_feature_relations(d: pd.DataFrame) -> None:
     for a, b, v in pairs[:5]:
         print(f"  {a} – {b}: {v:.3f}")
 
-    # 3) 수치형끼리 Spearman 순위상관
-    sp = d[NUM].rank().corr().round(3)
-    sp.index = sp.columns = [LABEL[c] for c in NUM]
-    save_csv(sp, "table3_2_6_numeric_spearman.csv", index=True)
-    print("\n수치형 Spearman 순위상관\n" + sp.to_string())
-    heatmap(sp, "fig3_2_6_numeric_spearman.png", "Spearman 상관계수", ".2f",
-            cmap="RdBu_r", vmin=-1, vmax=1, size=(6.4, 5.2), rotate_x=True)
 
 
 def main() -> None:

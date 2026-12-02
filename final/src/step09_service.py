@@ -5,8 +5,7 @@
       results/step09_overall.csv           표 1 — 전체
       results/step09_cell_rate.csv         표 2 — 조합별 이행률 (+ 편수)
       results/step09_cell_delay.csv        표 3 — 조합별 평균 보장 지연·보장 불가
-      results/step09_example_flight.csv    한 편의 25칸 (보고서 4.4 예시 화면)
-      figures/step09_*.png
+      results/step09_example_flight.csv    한 편의 25칸 (서비스 화면 예시)
 
 평가 구간은 여기서 한 번만 열린다
 ---------------------------------
@@ -52,33 +51,8 @@ import pandas as pd
 
 import common
 import config
-import plotting
-from plotting import plt
 
 NAMES = config.SCENARIO_NAMES
-
-
-def heatmap(values, title, path, fmt="{:.3f}", centre=None, cmap="RdYlGn"):
-    fig, ax = plt.subplots(figsize=(7.4, 5.8))
-    masked = np.ma.masked_invalid(values)
-    if centre is not None:
-        span = np.nanmax(np.abs(values - centre)) or 0.01
-        im = ax.imshow(masked, cmap=cmap, vmin=centre - span, vmax=centre + span)
-    else:
-        im = ax.imshow(masked, cmap=cmap)
-    ax.set_xticks(range(5), NAMES, rotation=35, ha="right")
-    ax.set_yticks(range(5), NAMES)
-    ax.set_xlabel("도착지 유형")
-    ax.set_ylabel("출발지 유형")
-    for i in range(5):
-        for j in range(5):
-            text = "판단 불가" if not np.isfinite(values[i, j]) else fmt.format(values[i, j])
-            ax.text(j, i, text, ha="center", va="center", fontsize=8.5)
-    ax.grid(False)
-    fig.colorbar(im, ax=ax, shrink=0.8)
-    ax.set_title(title, fontsize=11)
-    fig.savefig(path)
-    plt.close(fig)
 
 
 def example_flight(family: str, calibrator, meta: pd.DataFrame,
@@ -164,7 +138,6 @@ def main() -> int:
 
     config.set_seeds()
     config.ensure_dirs()
-    plotting.setup()
 
     decision = common.winner()
     family, label = decision["chosen_family"], decision["chosen_label"]
@@ -280,31 +253,8 @@ def main() -> int:
     below = int(np.nansum(rate < config.CONFIDENCE))
     print(f"\n판단 불가 칸 {thin}개 / 0.80 미달 칸 {below}개")
 
-    heatmap(rate, f"step09 — 조합별 약속 이행률 (목표 {config.CONFIDENCE:.2f})",
-            config.FIGURE_DIR / f"step09_cell_rate{suffix}.png",
-            centre=config.CONFIDENCE)
-    heatmap(mean_delay, "step09 — 조합별 평균 80% 보장 지연(분)",
-            config.FIGURE_DIR / f"step09_cell_delay{suffix}.png",
-            fmt="{:.0f}", cmap="YlOrRd")
-
-    fig, ax = plt.subplots(figsize=(6.4, 4.4))
-    bars = ax.bar(calib["단계"], calib["이행률"],
-                  color=["#adb5bd", "#2b8a3e"], width=0.5)
-    for bar, v in zip(bars, calib["이행률"]):
-        ax.text(bar.get_x() + bar.get_width() / 2, v + 0.004, f"{v:.4f}",
-                ha="center")
-    ax.axhline(config.CONFIDENCE, color="red", ls="--", lw=1.3,
-               label=f"약속 {config.CONFIDENCE:.0%}")
-    ax.set_ylim(min(calib["이행률"].min(), config.CONFIDENCE) - 0.05,
-                max(calib["이행률"]) + 0.05)
-    ax.set_ylabel("실제 이행률")
-    ax.set_title("step09 — 약속한 확률이 실제로 지켜졌는가 (평가 2026)")
-    ax.legend()
-    fig.savefig(config.FIGURE_DIR / f"step09_promise{suffix}.png")
-    plt.close(fig)
-
     # ------------------------------------------------------------------ #
-    # 보고서 4.4 — 한 편의 25칸 예시 화면
+    # 한 편의 25칸 예시 화면 (서비스 화면 예시)
     # ------------------------------------------------------------------ #
     try:
         demo = example_flight(family, calibrator, meta, split)
@@ -313,13 +263,9 @@ def main() -> int:
         grid = demo.pivot(index="출발지 유형", columns="도착지 유형",
                           values="80% 보장 지연(분)").reindex(index=NAMES,
                                                           columns=NAMES)
-        print(f"\n=== 4.4 예시 화면 — {demo.attrs['flight']} ===")
+        print(f"\n=== 예시 화면 — {demo.attrs['flight']} ===")
         print("80% 보장 지연(분), 예정 도착 시각 기준")
         print(grid.to_string())
-        heatmap(grid.to_numpy(dtype="float64"),
-                f"step09 — 한 편의 25칸 ({demo.attrs['flight']})",
-                config.FIGURE_DIR / f"step09_example_flight{suffix}.png",
-                fmt="{:.0f}", cmap="YlOrRd")
     except Exception as error:                       # 예시는 본 결과가 아니다
         print(f"\n예시 화면 생성 실패(본 결과에는 영향 없음): {error!r}")
 

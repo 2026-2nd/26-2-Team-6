@@ -2,8 +2,7 @@
 
 읽기  data/prep/{train,val}_tree.parquet
 쓰기  results/step06b_xgb_long.csv        라운드 상한을 올린 결과
-      results/step06b_xgb_curve.csv       라운드별 train/val log loss
-      figures/step06b_xgb_long.png        학습 곡선
+      results/step06b_xgb_curve.csv       라운드별 train/val log loss (보고서 6.1 XGBoost 학습곡선 입력)
       data/model/xgboost_long.json        모델
       data/model/val_probs_xgboost_long.npy
 
@@ -48,8 +47,6 @@ import xgboost as xgb
 
 import common
 import config
-import plotting
-from plotting import plt
 
 MLP_VAL = 1.351091          # step06 에서 채택된 MLP 의 검증 log loss
 STEP06_VAL = {              # step06 에서 400라운드로 끝난 두 설정
@@ -75,7 +72,6 @@ def main() -> int:
 
     config.set_seeds()
     config.ensure_dirs()
-    plotting.setup()
 
     keys = args.only or list(SETTINGS)
 
@@ -159,27 +155,6 @@ def main() -> int:
         print(f"\n→ 순위는 그대로다. MLP 가 여전히 "
               f"{winner['val_log_loss'] - MLP_VAL:.6f} 낮다.")
 
-    fig, axes = plt.subplots(1, len(rows), figsize=(6 * len(rows), 4.4),
-                             squeeze=False)
-    curve_frame = pd.DataFrame(curves)
-    for ax, row in zip(axes[0], rows):
-        part = curve_frame[curve_frame["설정"] == row["설정"]]
-        ax.plot(part["라운드"], part["train"], color="#adb5bd", label="학습")
-        ax.plot(part["라운드"], part["val"], color="#1c7ed6", label="검증")
-        ax.axhline(MLP_VAL, color="#2b8a3e", ls="--", lw=1,
-                   label=f"MLP {MLP_VAL:.4f}")
-        ax.axvline(400, color="#e03131", ls=":", lw=1, label="step06 상한 400")
-        ax.axvline(row["최적 라운드"], color="#f08c00", lw=1,
-                   label=f"최적 {row['최적 라운드']}")
-        ax.set_xlabel("라운드")
-        ax.set_ylabel("multiclass log loss")
-        ax.set_title(row["설정"], fontsize=10)
-        ax.set_ylim(min(part["train"].min(), MLP_VAL) - 0.004,
-                    part["val"].iloc[min(60, len(part) - 1)] + 0.004)
-        ax.legend(fontsize=8)
-    fig.suptitle("step06b — 조기 종료가 걸릴 때까지 돌린 XGBoost", fontsize=11)
-    fig.savefig(config.FIGURE_DIR / "step06b_xgb_long.png")
-    plt.close(fig)
     return 0
 
 

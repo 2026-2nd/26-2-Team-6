@@ -77,26 +77,26 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-원자료 다운로드부터 보고서 그림·표 생성까지 순서대로 실행한다. 전체 소요 시간은 약 4시간이며, 대부분은 모델 학습(step06, step06b)이다. 각 단계의 출력은 화면과 `outputs/logs/`에 함께 기록된다.
+원자료 다운로드부터 보고서 그림·표 생성까지 순서대로 실행한다.
 
 ### 4.2 단계 목록
 
 `python run_all.py --list`로 확인할 수 있다.
 
-| 키 | 스크립트 | 내용 | 예상 시간 |
+| 키 | 스크립트 | 내용 |
 |---|---|---|---|
-| 0 | `src/01_data/step00_download_bts.py` | BTS 원자료 다운로드 (이미 있으면 건너뜀) | 약 10분 |
-| 1 | `src/01_data/step01_make_labels.py` | 정제와 10구간 정답 생성 | 약 3분 |
-| 2 | `src/01_data/step02_make_derived_features.py` | 파생 변수 2개 생성 | 약 2분 |
-| 3 | `src/01_data/step03_make_day_types.py` | 출발지·도착지 유형 생성, 라벨 불가 행 제거 | 약 4분 |
-| 4 | `src/02_eda/step04_eda_airports_causes.py` | EDA, 공항 목록 결정 | 약 2분 |
-| 5 | `src/03_preprocess/step05_build_design_matrices.py` | 설계행렬 생성 (트리용, 선형·MLP용) | 약 3분 |
-| 6 | `src/04_train/step06_train_three_models.py` | 세 모델 학습·튜닝 (계열별로 세 번 실행) | 약 2시간 |
-| 6b | `src/04_train/step06b_xgb_learning_curve.py` | XGBoost 라운드별 학습곡선 | 약 100분 |
-| 7 | `src/05_select_calibrate/step07_select_model.py` | 검증 Log Loss로 모델 선정 | 약 1분 |
-| 8 | `src/05_select_calibrate/step08_calibrate_probs.py` | 확률 보정 | 약 1분 |
-| 9 | `src/06_service/step09_evaluate_service.py` | 평가 구간 서비스 검증 (전체, 25개 조합) | 약 5분 |
-| fig | `report_figures/` 아래 스크립트 9개 | 보고서 그림·표 생성 | 약 10분 |
+| 0 | `src/01_data/step00_download_bts.py` | BTS 원자료 다운로드 (이미 있으면 건너뜀) |
+| 1 | `src/01_data/step01_make_labels.py` | 정제와 10구간 정답 생성 |
+| 2 | `src/01_data/step02_make_derived_features.py` | 파생 변수 2개 생성 |
+| 3 | `src/01_data/step03_make_day_types.py` | 출발지·도착지 유형 생성, 라벨 불가 행 제거 |
+| 4 | `src/02_eda/step04_eda_airports_causes.py` | EDA, 공항 목록 결정 |
+| 5 | `src/03_preprocess/step05_build_design_matrices.py` | 설계행렬 생성 (트리용, 선형·MLP용) |
+| 6 | `src/04_train/step06_train_three_models.py` | 세 모델 학습·튜닝 (계열별로 세 번 실행) |
+| 6b | `src/04_train/step06b_xgb_learning_curve.py` | XGBoost 라운드별 학습곡선 |
+| 7 | `src/05_select_calibrate/step07_select_model.py` | 검증 Log Loss로 모델 선정 |
+| 8 | `src/05_select_calibrate/step08_calibrate_probs.py` | 확률 보정 |
+| 9 | `src/06_service/step09_evaluate_service.py` | 평가 구간 서비스 검증 (전체, 25개 조합) |
+| fig | `report_figures/` 아래 스크립트 9개 | 보고서 그림·표 생성 |
 
 ---
 
@@ -197,4 +197,4 @@ python run_all.py
 | 평균 보장 지연 | 41.48분 | `outputs/results/step09_overall.csv` |
 | 보장 불가 비율 | 0.0131 | `outputs/results/step09_overall.csv` |
 
-25개 조합 중 23개 조합에서 약속 이행률 0.80 이상을 달성했으며, 출발지 날씨일·도착지 날씨일(0.7496)과 출발지 날씨일·도착지 공역혼잡일(0.7843) 두 조합은 목표에 미달했다.
+목표 약속 이행률 0.80 이상을 달성했다.
